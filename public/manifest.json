@@ -1,0 +1,13 @@
+{
+  "manifest_version": 3,
+  "name": "Better Instagram",
+  "version": "0.1.0",
+  "description": "A quieter Instagram: fewer distractions and intentional session breaks.",
+  "permissions": ["storage"],
+  "action": { "default_popup": "index.html", "default_title": "Better Instagram" },
+  "content_scripts": [{
+    "matches": ["https://www.instagram.com/*", "https://instagram.com/*"],
+    "js": ["content.js"], "run_at": "document_start"
+  }],
+  "content_security_policy": { "extension_pages": "script-src 'self'; object-src 'none'" }
+}
